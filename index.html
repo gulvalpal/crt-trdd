@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <meta name="description" content="Узнайте все о Candle Range Theory (CRT) — современной торговой стратегии для трейдеров. Гайды, визуализация сессий и анализ рынка.">
+    <title>Candle Range Theory (CRT) | Инновационная торговая стратегия</title>
+    <style>
+        /* Базовые переменные и темы */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-hover: #1d4ed8;
+            --primary-green: #16a34a;
+            --primary-green-hover: #15803d;
+            --gray-light: #f3f4f6;
+            --gray-dark: #374151;
+            
+            /* Светлая тема */
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --card-bg: #f9fafb;
+            --border-color: #e5e7eb;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            /* Темная тема */
+            --bg-color: #111827;
+            --text-color: #f9fafb;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --nav-bg: rgba(17, 24, 39, 0.9);
+        }
+
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-blue); }
+        .logo span { color: var(--primary-green); }
+
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a:hover { color: var(--primary-blue); }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1, h2, h3 { margin-bottom: 1rem; }
+        h2 { font-size: 2.2rem; border-bottom: 2px solid var(--primary-blue); display: inline-block; padding-bottom: 0.5rem; }
+        .subtitle { font-size: 1.1rem; color: var(--gray-dark); margin-bottom: 2rem; }
+        [data-theme="dark"] .subtitle { color: #9ca3af; }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background-color: var(--primary-blue); color: white; }
+        .btn-primary:hover { background-color: var(--primary-blue-hover); }
+        .btn-secondary { background-color: var(--primary-green); color: white; }
+        .btn-secondary:hover { background-color: var(--primary-green-hover); }
+
+        /* Hero секция */
+        .hero {
+            text-align: center;
+            padding: 10rem 2rem 6rem;
+            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.1), transparent);
+        }
+        .hero h1 { font-size: 3.5rem; line-height: 1.2; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+
+        /* Сетки (Grid) */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        /* Карточки */
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-blue);
+        }
+
+        /* Визуализация графика (CSS Mockup) */
+        .chart-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .candle {
+            width: 15px;
+            position: relative;
+            margin: 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .candle:hover { transform: scale(1.2); }
+        .candle-body { width: 100%; border-radius: 2px; z-index: 2; }
+        .candle-wick { width: 2px; position: absolute; z-index: 1; }
+        .candle.bullish .candle-body, .candle.bullish .candle-wick { background-color: var(--primary-green); }
+        .candle.bearish .candle-body, .candle.bearish .candle-wick { background-color: var(--gray-dark); }[data-theme="dark"] .candle.bearish .candle-body, [data-theme="dark"] .candle.bearish .candle-wick { background-color: #6b7280; }
+        
+        /* Зоны сессий на графике */
+        .session-zone { position: absolute; top: 0; bottom: 0; opacity: 0.1; }
+        .zone-london { left: 20%; width: 20%; background-color: var(--primary-blue); }
+        .zone-ny { left: 50%; width: 30%; background-color: var(--primary-green); }
+
+        /* Формы и FAQ */
+        .form-group { margin-bottom: 1rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        details {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1rem; margin-bottom: 1rem; border-radius: 5px;
+            cursor: pointer;
+        }
+        summary { font-weight: bold; outline: none; }
+        
+        /* Footer */
+        footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); margin-top: 4rem; }
+
+        /* Мобильная адаптивность */
+        @media (max-width: 768px) {
+            .nav-links { display: none; /* Для простоты макета скрываем меню на мобильных, нужен бургер */ }
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">CRT <span>Trading</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">О концепте</a></li>
+                <li><a href="#guide">Гайд (Как торговать)</a></li>
+                <li><a href="#charts">Графики</a></li>
+                <li><a href="#blog">Блог</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle">☀️ / 🌙</button>
+        </div>
+    </nav>
+
+    <!-- Главная страница (Hero) -->
+    <section class="hero" id="home">
+        <h1>Candle Range Theory (CRT)</h1>
+        <p class="subtitle" style="font-size: 1.5rem; margin-top: 1rem;">Поймите логику движения цены через манипуляции и диапазоны свечей.</p>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--gray-dark);">Инновационная торговая стратегия, объясняющая алгоритмы доставки цены на основе формирования свечей и ключевых временных сессий (Лондон, Нью-Йорк).</p>
+        
+        <div class="hero-buttons">
+            <a href="#guide" class="btn btn-primary">Изучить стратегию</a>
+            <a href="#" class="btn btn-secondary" onclick="alert('Скачивание PDF начнется...')">Скачать PDF-гайд</a>
+        </div>
+    </section>
+
+    <!-- О концепте -->
+    <section id="about">
+        <h2>Что такое Candle Range Theory?</h2>
+        <p class="subtitle">Переосмысление Price Action и Smart Money Concepts (SMC)</p>
+        
+        <div class="grid-2">
+            <div>
+                <h3>История и принципы</h3>
+                <p>Candle Range Theory (CRT) — это современный взгляд на трейдинг, который концентрируется на микро- и макро-манипуляциях внутри конкретных диапазонов свечей. В отличие от классического теханализа, CRT анализирует, *как* и *в какое время* была сформирована тень (фитиль) свечи.</p>
+                <br>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                    <li><strong>Ключевой принцип:</strong> Цена движется от ликвидности к ликвидности.</li>
+                    <li><strong>Фокус:</strong> Тени свечей как следы алгоритмических манипуляций.</li>
+                    <li><strong>Преимущество:</strong> Высокая точность входа с минимальным стоп-лоссом.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>CRT vs SMC</h3>
+                <p>Если SMC полагается на ордерблоки и имбалансы (FVG), CRT идет глубже. Стратегия фокусируется на том, как цена снимает ликвидность с предыдущей свечи (Previous Daily High/Low) и мгновенно меняет направление, формируя диапазон (Range).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гайд по стратегии -->
+    <section id="guide">
+        <h2>Гайд: Временные сессии и Манипуляции</h2>
+        <p class="subtitle">Пошаговое объяснение использования CRT в зависимости от времени (Killzones).</p>
+
+        <div class="grid-3">
+            <div class="card" style="border-top: 4px solid var(--gray-dark);">
+                <h3>1. Азия (Consolidation)</h3>
+                <p>Азиатская сессия часто формирует узкий диапазон. Это накопление ликвидности (Retail Orders) по обе стороны канала. По CRT мы не торгуем внутри этого диапазона, а ждем его пробития.</p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--primary-blue);">
+                <h3>2. Лондон (Manipulation)</h3>
+                <p>Лондон открывается ложным движением. Он "снимает" азиатские стопы. Это идеальный сетап CRT: формирование длинной тени свечи (манипуляция), которая задает High/Low дня.</p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--primary-green);">
+                <h3>3. Нью-Йорк (Expansion)</h3>
+                <p>Нью-Йоркская сессия предоставляет истинное направление цены (Expansion). Вход осуществляется на откате к зоне манипуляции Лондона или Лондонского обеда.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Графики и визуализация -->
+    <section id="charts">
+        <h2>Интерактивная визуализация</h2>
+        <p class="subtitle">Цветовая кодировка: <span style="color:var(--primary-blue); font-weight:bold;">Лондон (Манипуляция)</span> | <span style="color:var(--primary-green); font-weight:bold;">Нью-Йорк (Экспансия)</span></p>
+
+        <!-- CSS имитация графика для наглядности дизайна -->
+        <div class="chart-container">
+            <div class="session-zone zone-london"></div>
+            <div class="session-zone zone-ny"></div>
+            <span style="position:absolute; top: 10px; left: 20%; color:var(--primary-blue); font-size:12px;">London Open</span>
+            <span style="position:absolute; top: 10px; left: 50%; color:var(--primary-green); font-size:12px;">NY Open</span>
+
+            <!-- Свечи (имитация) -->
+            <div style="display:flex; height: 100%; align-items: center; position: relative; z-index: 10;">
+                <!-- Азия: Флэт -->
+                <div class="candle bearish" style="height: 100px;"><div class="candle-wick" style="height: 140px; top:-20px;"></div><div class="candle-body" style="height: 100px;"></div></div>
+                <div class="candle bullish" style="height: 90px; margin-top: -10px;"><div class="candle-wick" style="height: 110px; top:-10px;"></div><div class="candle-body" style="height: 90px;"></div></div>
+                
+                <!-- Лондон: Манипуляция (сбор ликвидности вниз) -->
+                <div class="candle bearish" style="height: 120px; margin-top: 60px;">
+                    <div class="candle-wick" style="height: 220px; top:-10px;"></div>
+                    <div class="candle-body" style="height: 120px;"></div>
+                </div>
+                
+                <!-- Зарождение тренда -->
+                <div class="candle bullish" style="height: 150px; margin-top: -60px;">
+                    <div class="candle-wick" style="height: 180px; top:-20px;"></div>
+                    <div class="candle-body" style="height: 150px;"></div>
+                </div>
+
+                <!-- NY: Экспансия вверх -->
+                <div class="candle bullish" style="height: 200px; margin-top: -180px;">
+                    <div class="candle-wick" style="height: 250px; top:-20px;"></div>
+                    <div class="candle-body" style="height: 200px;"></div>
+                </div>
+                <div class="candle bullish" style="height: 180px; margin-top: -220px;">
+                    <div class="candle-wick" style="height: 210px; top:-10px;"></div>
+                    <div class="candle-body" style="height: 180px;"></div>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:1rem; color:var(--gray-dark); font-size: 0.9rem;">
+            *Наведите курсор на свечи. В рабочей версии сайта здесь интегрируется TradingView Lightweight Charts.
+        </p>
+    </section>
+
+    <!-- Блог и новости -->
+    <section id="blog">
+        <h2>Аналитика рынка и Блог</h2>
+        <div class="grid-3" style="margin-top: 2rem;">
+            <div class="card">
+                <div style="background:var(--primary-blue); height: 150px; border-radius: 5px; margin-bottom: 1rem; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">EUR/USD Разбор</div>
+                <h3>Применение CRT на EUR/USD</h3>
+                <p>Разбираем вчерашнюю манипуляцию в Лондонскую сессию и точный вход в Нью-Йорке с RR 1:5.</p>
+                <a href="#" style="color:var(--primary-blue); font-weight:bold; display:inline-block; margin-top:1rem;">Читать далее →</a>
+            </div>
+            <div class="card">
+                <div style="background:var(--primary-green); height: 150px; border-radius: 5px; margin-bottom: 1rem; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">Психология</div>
+                <h3>Почему мы ждем манипуляцию?</h3>
+                <p>Советы трейдерам: как избежать FOMO и дождаться формирования правильной свечи по CRT.</p>
+                <a href="#" style="color:var(--primary-blue); font-weight:bold; display:inline-block; margin-top:1rem;">Читать далее →</a>
+            </div>
+            <div class="card">
+                <div style="background:var(--gray-dark); height: 150px; border-radius: 5px; margin-bottom: 1rem; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">Обучение</div>
+                <h3>Как определить Swing High/Low</h3>
+                <p>Инструменты анализа прошлых свингов и трендов для фильтрации ложных сигналов CRT.</p>
+                <a href="#" style="color:var(--primary-blue); font-weight:bold; display:inline-block; margin-top:1rem;">Читать далее →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поддержка и Контакты -->
+    <section id="contact">
+        <h2>Поддержка и ЧаВо</h2>
+        <div class="grid-2" style="margin-top: 2rem;">
+            <!-- FAQ -->
+            <div>
+                <details>
+                    <summary>Подходит ли CRT для новичков?</summary>
+                    <p style="margin-top: 10px; color: var(--gray-dark);">Да, концепция обладает строгими правилами входа на основе времени и форм свечей, что помогает новичкам выработать дисциплину.</p>
+                </details>
+                <details>
+                    <summary>На каких таймфреймах работает стратегия?</summary>
+                    <p style="margin-top: 10px; color: var(--gray-dark);">Анализ начинается с D1 и H4 для определения тренда, а поиск точек входа (манипуляций) происходит на M15 и M5.</p>
+                </details>
+                <details>
+                    <summary>Какие рынки можно торговать?</summary>
+                    <p style="margin-top: 10px; color: var(--gray-dark);">Forex, Криптовалюты (с учетом других временных сессий) и Индексы (Nasdaq, S&P500).</p>
+                </details>
+                
+                <div style="margin-top: 2rem;">
+                    <h3>Наши соцсети:</h3>
+                    <br>
+                    <a href="#" class="btn btn-primary">📱 Telegram Канал</a>
+                    <a href="#" class="btn btn-secondary">▶️ YouTube Обучение</a>
+                </div>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <div class="card">
+                <h3>Связаться с нами</h3>
+                <form onsubmit="event.preventDefault(); alert('Сообщение отправлено!');" style="margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <label>Ваше Имя</label>
+                        <input type="text" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ваш вопрос</label>
+                        <textarea rows="4" placeholder="Напишите ваш вопрос о CRT..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2026 CRT Trading Education. Все права защищены.</p>
+        <p style="font-size: 0.8rem; color: var(--gray-dark); margin-top: 0.5rem;">Предупреждение о рисках: Трейдинг связан с высоким уровнем риска.</p>
+    </footer>
+
+    <!-- JavaScript для интерактивности -->
+    <script>
+        // Переключение Светлой / Темной темы
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlElement.setAttribute('data-theme', newTheme);
+        });
+
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
